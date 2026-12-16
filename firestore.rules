@@ -1,0 +1,310 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HARDENED PRIMITIVES ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidClassNumber(num) {
+      return num is int && (num == 9 || num == 10);
+    }
+
+    function isValidExamYear(year) {
+      return year is int && year >= 2027 && year <= 2031;
+    }
+
+    function isNumberInRange(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidClassNumber(data.classNumber) &&
+             isValidExamYear(data.targetExamYear) &&
+             data.hindiFirst is bool &&
+             data.onboardingCompleted is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCompletedChapter(data, chapterId) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 128 &&
+             data.chapterId == chapterId &&
+             data.subjectName is string && data.subjectName.size() >= 1 && data.subjectName.size() <= 100 &&
+             isValidTimestamp(data.completedAt);
+    }
+
+    function isValidSavedNote(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 128 &&
+             data.subjectName is string && data.subjectName.size() >= 1 && data.subjectName.size() <= 100 &&
+             data.titleHi is string && data.titleHi.size() >= 1 && data.titleHi.size() <= 200 &&
+             data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 200 &&
+             data.contentHi is string && data.contentHi.size() >= 1 && data.contentHi.size() <= 15000 &&
+             data.contentEn is string && data.contentEn.size() >= 1 && data.contentEn.size() <= 15000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHomeworkItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 300 &&
+             data.subjectName is string && data.subjectName.size() >= 1 && data.subjectName.size() <= 100 &&
+             data.dueDateLabel is string && data.dueDateLabel.size() >= 1 && data.dueDateLabel.size() <= 100 &&
+             data.completed is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCustomChapter(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             isValidClassNumber(data.classNumber) &&
+             data.subjectIdName is string && data.subjectIdName.size() >= 1 && data.subjectIdName.size() <= 40 &&
+             data.titleHi is string && data.titleHi.size() >= 1 && data.titleHi.size() <= 250 &&
+             data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 250 &&
+             data.summaryHi is string && data.summaryHi.size() >= 1 && data.summaryHi.size() <= 15000 &&
+             data.summaryEn is string && data.summaryEn.size() >= 1 && data.summaryEn.size() <= 15000 &&
+             data.keyPointsHi is string && data.keyPointsHi.size() >= 1 && data.keyPointsHi.size() <= 15000 &&
+             data.keyPointsEn is string && data.keyPointsEn.size() >= 1 && data.keyPointsEn.size() <= 15000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidExamAttempt(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             isValidClassNumber(data.classNumber) &&
+             data.subjectLabel is string && data.subjectLabel.size() >= 1 && data.subjectLabel.size() <= 150 &&
+             isValidExamYear(data.targetExamYear) &&
+             data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 200 &&
+             data.correctCount is int && data.correctCount >= 0 && data.correctCount <= data.totalQuestions &&
+             isNumberInRange(data.percentage, 0, 100) &&
+             data.durationSeconds is int && data.durationSeconds >= 1 && data.durationSeconds <= 20000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80 &&
+             data.district is string && data.district.size() >= 1 && data.district.size() <= 80 &&
+             isValidClassNumber(data.classNumber) &&
+             isValidExamYear(data.examYear) &&
+             data.totalPoints is int && data.totalPoints >= 0 && data.totalPoints <= 1000000 &&
+             data.testsCompleted is int && data.testsCompleted >= 0 && data.testsCompleted <= 10000 &&
+             isNumberInRange(data.averagePercentage, 0, 100) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- USER PROFILE & PRIVATE SUBCOLLECTIONS ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'classNumber', 'targetExamYear',
+                         'hindiFirst', 'onboardingCompleted', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'classNumber', 'targetExamYear',
+                         'hindiFirst', 'onboardingCompleted', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'classNumber', 'targetExamYear',
+                         'hindiFirst', 'onboardingCompleted', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      match /completedChapters/{chapterId} {
+        allow get: if isSignedIn() && isValidId(chapterId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(chapterId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll(['userId', 'chapterId', 'subjectName', 'completedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'chapterId', 'subjectName', 'completedAt']) &&
+                         isValidCompletedChapter(incoming(), chapterId);
+
+        allow delete: if isSignedIn() && isValidId(chapterId) && request.auth.uid == userId;
+      }
+
+      match /notes/{noteId} {
+        allow get: if isSignedIn() && isValidId(noteId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(noteId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'chapterId', 'subjectName', 'titleHi', 'titleEn',
+                           'contentHi', 'contentEn', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'chapterId', 'subjectName', 'titleHi', 'titleEn',
+                           'contentHi', 'contentEn', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSavedNote(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(noteId) &&
+                         request.auth.uid == userId &&
+                         isValidSavedNote(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'chapterId', 'subjectName', 'titleHi', 'titleEn',
+                           'contentHi', 'contentEn', 'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() && isValidId(noteId) && request.auth.uid == userId;
+      }
+
+      match /homework/{homeworkId} {
+        allow get: if isSignedIn() && isValidId(homeworkId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(homeworkId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'subjectName', 'dueDateLabel',
+                           'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'subjectName', 'dueDateLabel',
+                           'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidHomeworkItem(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(homeworkId) &&
+                         request.auth.uid == userId &&
+                         isValidHomeworkItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'subjectName', 'dueDateLabel', 'completed', 'updatedAt'
+                         ]);
+
+        allow delete: if isSignedIn() && isValidId(homeworkId) && request.auth.uid == userId;
+      }
+
+      match /customChapters/{customChapterId} {
+        allow get: if isSignedIn() && isValidId(customChapterId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(customChapterId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'classNumber', 'subjectIdName', 'titleHi', 'titleEn',
+                           'summaryHi', 'summaryEn', 'keyPointsHi', 'keyPointsEn', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'classNumber', 'subjectIdName', 'titleHi', 'titleEn',
+                           'summaryHi', 'summaryEn', 'keyPointsHi', 'keyPointsEn', 'createdAt'
+                         ]) &&
+                         isValidCustomChapter(incoming());
+
+        allow delete: if isSignedIn() && isValidId(customChapterId) && request.auth.uid == userId;
+      }
+
+      match /examAttempts/{attemptId} {
+        allow get: if isSignedIn() && isValidId(attemptId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(attemptId) &&
+                         request.auth.uid == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'classNumber', 'subjectLabel', 'targetExamYear',
+                           'totalQuestions', 'correctCount', 'percentage',
+                           'durationSeconds', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'classNumber', 'subjectLabel', 'targetExamYear',
+                           'totalQuestions', 'correctCount', 'percentage',
+                           'durationSeconds', 'createdAt'
+                         ]) &&
+                         isValidExamAttempt(incoming());
+      }
+    }
+
+    // --- PUBLIC LEADERBOARD (NO PII, OWNER-WRITABLE ONLY) ---
+    match /leaderboard/{entryId} {
+      allow get: if isSignedIn() && isValidId(entryId);
+      allow list: if isSignedIn();
+
+      allow create: if isSignedIn() &&
+                       isValidId(entryId) &&
+                       entryId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'studentName', 'district', 'classNumber', 'examYear',
+                         'totalPoints', 'testsCompleted', 'averagePercentage',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'studentName', 'district', 'classNumber', 'examYear',
+                         'totalPoints', 'testsCompleted', 'averagePercentage',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidLeaderboardEntry(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(entryId) &&
+                       entryId == request.auth.uid &&
+                       isValidLeaderboardEntry(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'studentName', 'district', 'classNumber', 'examYear',
+                         'totalPoints', 'testsCompleted', 'averagePercentage', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(entryId) && entryId == request.auth.uid;
+    }
+  }
+}

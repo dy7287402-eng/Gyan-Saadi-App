@@ -1,0 +1,317 @@
+package com.example.data.curriculum
+
+import com.example.data.model.BilingualText
+import com.example.data.model.ChapterContent
+import com.example.data.model.ClassLevel
+import com.example.data.model.McqQuestion
+import com.example.data.model.SubjectId
+
+object ScienceClass9Curriculum {
+
+    private fun ch(
+        id: String,
+        subject: SubjectId,
+        num: String,
+        titleHi: String,
+        titleEn: String,
+        overHi: String,
+        overEn: String,
+        ptsHi: String,
+        ptsEn: String,
+        solHi: String,
+        solEn: String,
+        tipHi: String,
+        tipEn: String,
+        mcqQHi: String,
+        mcqQEn: String,
+        optsHi: List<String>,
+        optsEn: List<String>,
+        correct: Int,
+        expHi: String,
+        expEn: String
+    ) = ChapterContent(
+        id = id,
+        subjectId = subject,
+        classLevel = ClassLevel.CLASS_9,
+        numberLabel = num,
+        title = BilingualText(titleHi, titleEn),
+        overview = BilingualText(overHi, overEn),
+        keyFormulasOrPoints = BilingualText(ptsHi, ptsEn),
+        solvedSample = BilingualText(solHi, solEn),
+        boardTip = BilingualText(tipHi, tipEn),
+        mcqs = listOf(
+            McqQuestion(
+                id = "${id}_q1",
+                subjectId = subject,
+                classLevel = ClassLevel.CLASS_9,
+                chapterTitle = "$num $titleHi",
+                questionHi = mcqQHi,
+                questionEn = mcqQEn,
+                optionsHi = optsHi,
+                optionsEn = optsEn,
+                correctIndex = correct,
+                explanationHi = expHi,
+                explanationEn = expEn
+            )
+        )
+    )
+
+    val physicsChapters: List<ChapterContent> = listOf(
+        ch(
+            "c9_phy_01", SubjectId.PHYSICS, "अध्याय 1",
+            "गति", "Motion",
+            "किसी वस्तु की स्थिति में समय के साथ परिवर्तन को गति कहते हैं। दूरी अदिश तथा विस्थापन सदिश राशि है।",
+            "Motion is change in position over time. Distance is scalar while displacement is a vector quantity.",
+            "v = u + at\ns = ut + ½at²\nv² = u² + 2as\nऔसत चाल = कुल दूरी / कुल समय",
+            "v = u + at\ns = ut + ½at²\nv² = u² + 2as\nAverage speed = Total distance / Total time",
+            "उदाहरण: एक कार विराम से 2 m/s² के त्वरण से 5 s चलती है। अंतिम वेग v = 0 + 2×5 = 10 m/s।",
+            "Example: Car starts from rest with a = 2 m/s² for 5 s. Final velocity v = 0 + 2×5 = 10 m/s.",
+            "बोर्ड टिप: वेग-समय ग्राफ का क्षेत्रफल विस्थापन देता है और ढाल त्वरण दर्शाती है।",
+            "Board Tip: Area under v-t graph gives displacement; slope gives acceleration.",
+            "त्वरण (Acceleration) का SI मात्रक क्या है?", "What is the SI unit of acceleration?",
+            listOf("m/s", "m/s²", "m²/s", "km/h"), listOf("m/s", "m/s²", "m²/s", "km/h"), 1,
+            "वेग परिवर्तन (m/s) को समय (s) से भाग देने पर m/s² मिलता है।",
+            "Change in velocity (m/s) divided by time (s) yields m/s²."
+        ),
+        ch(
+            "c9_phy_02", SubjectId.PHYSICS, "अध्याय 2",
+            "बल तथा गति के नियम", "Force and Laws of Motion",
+            "न्यूटन के गति के तीन नियम जड़त्व, संवेग परिवर्तन की दर और क्रिया-प्रतिक्रिया को समझाते हैं।",
+            "Newton's three laws explain inertia, rate of change of momentum, and action-reaction pairs.",
+            "F = m × a (SI मात्रक: न्यूटन N)\nसंवेग p = m × v\nसंवेग संरक्षण: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂",
+            "F = m × a (SI unit: Newton N)\nMomentum p = m × v\nConservation: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂",
+            "उदाहरण: 5 kg द्रव्यमान पर 20 N बल लगाने से त्वरण a = F/m = 20/5 = 4 m/s² उत्पन्न होगा।",
+            "Example: 20 N force on 5 kg mass produces acceleration a = F/m = 20/5 = 4 m/s².",
+            "बोर्ड टिप: वस्तु का जड़त्व उसके द्रव्यमान के समानुपाती होता है।",
+            "Board Tip: Inertia of an object is directly proportional to its mass.",
+            "रॉकेट किस सिद्धांत पर कार्य करता है?", "On which principle does a rocket work?",
+            listOf("ऊर्जा संरक्षण", "संवेग संरक्षण", "द्रव्यमान संरक्षण", "दाब नियम"),
+            listOf("Energy conservation", "Momentum conservation", "Mass conservation", "Pressure law"), 1,
+            "रॉकेट का आगे बढ़ना न्यूटन के तीसरे नियम व संवेग संरक्षण पर आधारित है।",
+            "Rocket propulsion works on conservation of linear momentum and Newton's 3rd law."
+        ),
+        ch(
+            "c9_phy_03", SubjectId.PHYSICS, "अध्याय 3",
+            "गुरुत्वाकर्षण", "Gravitation",
+            "ब्रह्मांड का प्रत्येक कण दूसरे कण को आकर्षित करता है। यही गुरुत्वाकर्षण और मुक्त पतन का कारण है।",
+            "Every mass attracts every other mass in the universe, governing free fall and planetary orbits.",
+            "F = G(M×m)/r² (G = 6.67 × 10⁻¹¹ N·m²/kg²)\ng = 9.8 m/s²\nभार W = m × g\nदाब = बल / क्षेत्रफल",
+            "F = G(M×m)/r² (G = 6.67 × 10⁻¹¹ N·m²/kg²)\ng = 9.8 m/s²\nWeight W = m × g\nPressure = Force / Area",
+            "उदाहरण: पृथ्वी पर 60 kg द्रव्यमान का भार = 60×9.8 = 588 N, चंद्रमा पर इसका 1/6 = 98 N होगा।",
+            "Example: Weight of 60 kg on Earth = 588 N; on Moon it is 1/6th = 98 N.",
+            "बोर्ड टिप: द्रव्यमान सदैव स्थिर रहता है, जबकि भार स्थान के साथ बदलता है।",
+            "Board Tip: Mass remains constant everywhere; weight varies with local g.",
+            "चंद्रमा पर किसी वस्तु का भार पृथ्वी के भार का कितना होता है?",
+            "Weight on Moon compared to Earth is:",
+            listOf("1/2", "1/4", "1/6", "6 गुना"), listOf("1/2", "1/4", "1/6", "6 times"), 2,
+            "चंद्रमा का गुरुत्व पृथ्वी का लगभग 1/6 होता है।",
+            "Moon's surface gravity is roughly 1/6th of Earth's gravity."
+        ),
+        ch(
+            "c9_phy_04", SubjectId.PHYSICS, "अध्याय 4",
+            "कार्य तथा ऊर्जा", "Work and Energy",
+            "बल की दिशा में विस्थापन होने पर कार्य होता है। कार्य करने की क्षमता ऊर्जा और दर शक्ति कहलाती है।",
+            "Work occurs when force causes displacement. Capacity to do work is energy; rate is power.",
+            "W = F × s × cosθ (मात्रक: जूल J)\nगतिज ऊर्जा KE = ½mv²\nस्थितिज ऊर्जा PE = mgh\nशक्ति P = W / t (वाट)",
+            "W = F·s·cosθ (Unit: Joule J)\nKinetic Energy KE = ½mv²\nPotential Energy PE = mgh\nPower P = W/t (Watt)",
+            "उदाहरण: 2 kg की वस्तु को 5 m ऊपर उठाने में कार्य = mgh = 2 × 9.8 × 5 = 98 J।",
+            "Example: Lifting 2 kg by 5 m requires work W = mgh = 2 × 9.8 × 5 = 98 J.",
+            "बोर्ड टिप: 1 kWh (यूनिट) = 3.6 × 10⁶ जूल।",
+            "Board Tip: 1 kilowatt-hour (1 kWh) = 3.6 × 10⁶ Joules.",
+            "विद्युत ऊर्जा की व्यावसायिक इकाई क्या है?", "Commercial unit of electrical energy is:",
+            listOf("वाट", "जूल", "किलोवाट-घंटा (kWh)", "न्यूटन"),
+            listOf("Watt", "Joule", "Kilowatt-hour (kWh)", "Newton"), 2,
+            "घरों में बिजली का बिल kWh (यूनिट) में मापा जाता है।",
+            "Household electricity consumption is billed in kWh."
+        ),
+        ch(
+            "c9_phy_05", SubjectId.PHYSICS, "अध्याय 5",
+            "ध्वनि", "Sound",
+            "ध्वनि कंपन करती वस्तुओं से उत्पन्न यांत्रिक अनुदैर्ध्य तरंग है जिसे संचरण के लिए माध्यम चाहिए।",
+            "Sound is a mechanical longitudinal wave created by vibrations and requiring a medium.",
+            "v = λ × ν (तरंग वेग = तरंगदैर्ध्य × आवृत्ति)\nआवृत्ति ν = 1/T (हर्ट्ज़ Hz)\nश्रव्य परिसर: 20 Hz – 20,000 Hz",
+            "v = λ × ν (Wave speed = wavelength × frequency)\nν = 1/T (Hertz Hz)\nAudible range: 20 Hz – 20,000 Hz",
+            "उदाहरण: प्रतिध्वनि सुनने के लिए अवरोधक की न्यूनतम दूरी 344 m/s पर 17.2 m होनी चाहिए।",
+            "Example: Minimum distance for distinct echo in air at 344 m/s is 17.2 m.",
+            "बोर्ड टिप: SONAR पराश्रव्य (Ultrasound, >20 kHz) तरंगों का उपयोग करता है।",
+            "Board Tip: SONAR uses ultrasonic waves (>20,000 Hz) to measure sea depth.",
+            "मनुष्य के लिए श्रव्य ध्वनि की आवृत्ति सीमा क्या है?", "Audible frequency range for humans:",
+            listOf("0–20 Hz", "20 Hz–20 kHz", "20 kHz–100 kHz", "केवल 100 Hz"),
+            listOf("0–20 Hz", "20 Hz–20 kHz", "20 kHz–100 kHz", "Only 100 Hz"), 1,
+            "सामान्य मानव कान 20 Hz से 20,000 Hz तक की ध्वनि सुन सकता है।",
+            "Human ears detect frequencies between 20 Hz and 20,000 Hz."
+        )
+    )
+
+    val chemistryChapters: List<ChapterContent> = listOf(
+        ch(
+            "c9_chem_01", SubjectId.CHEMISTRY, "अध्याय 1",
+            "हमारे आस-पास के पदार्थ", "Matter in Our Surroundings",
+            "पदार्थ कणों से बना होता है जो निरंतर गतिशील रहते हैं और ठोस, द्रव व गैस अवस्थाओं में मिलते हैं।",
+            "Matter consists of tiny moving particles existing primarily in solid, liquid, and gaseous states.",
+            "K = °C + 273.15\nऊर्ध्वपातन: ठोस सीधे गैस में (जैसे कपूर, अमोनियम क्लोराइड)\nवाष्पीकरण से शीतलता आती है।",
+            "K = °C + 273.15\nSublimation: Solid directly to gas (camphor, NH₄Cl)\nEvaporation causes cooling.",
+            "उदाहरण: 25°C को केल्विन में बदलें: 25 + 273 = 298 K।",
+            "Example: Convert 25°C to Kelvin: 25 + 273 = 298 K.",
+            "बोर्ड टिप: गुप्त ऊष्मा अवस्था परिवर्तन के समय तापमान स्थिर रखती है।",
+            "Board Tip: Latent heat keeps temperature constant during change of state.",
+            "शुद्ध जल का क्वथनांक केल्विन में कितना होता है?", "Boiling point of pure water in Kelvin:",
+            listOf("273 K", "373 K", "100 K", "298 K"), listOf("273 K", "373 K", "100 K", "298 K"), 1,
+            "100°C + 273 = 373 K।", "100°C + 273 = 373 K."
+        ),
+        ch(
+            "c9_chem_02", SubjectId.CHEMISTRY, "अध्याय 2",
+            "क्या हमारे आस-पास के पदार्थ शुद्ध हैं", "Is Matter Around Us Pure?",
+            "तत्व, यौगिक तथा समांगी/विषमांगी मिश्रणों (विलयन, निलंबन, कोलाइड) और पृथक्करण विधियों का अध्ययन।",
+            "Elements, compounds, mixtures (solutions, suspensions, colloids), and separation techniques.",
+            "द्रव्यमान प्रतिशत = (विलेय का द्रव्यमान / विलयन का द्रव्यमान) × 100\nटिंडल प्रभाव: कोलाइड द्वारा प्रकाश प्रकीर्णन",
+            "Mass % = (Mass of solute / Mass of solution) × 100\nTyndall Effect: Light scattering by colloids",
+            "उदाहरण: 320 g जल में 40 g नमक मिलाने पर सांद्रता = (40 / 360) × 100 = 11.1%।",
+            "Example: 40 g salt in 320 g water gives mass % = (40/360)×100 = 11.1%.",
+            "बोर्ड टिप: आसवन, प्रभाजी आसवन और क्रोमैटोग्राफी मुख्य पृथक्करण विधियाँ हैं।",
+            "Board Tip: Distillation, fractional distillation, and chromatography separate mixtures.",
+            "दूध और स्टार्च विलयन में कौन-सा प्रभाव दिखता है?", "Which effect is shown by milk?",
+            listOf("डॉप्लर प्रभाव", "टिंडल प्रभाव", "जूल प्रभाव", "कंप्टन प्रभाव"),
+            listOf("Doppler effect", "Tyndall effect", "Joule effect", "Compton effect"), 1,
+            "दूध एक कोलाइड है जो प्रकाश की किरण को फैलाता (टिंडल प्रभाव) है।",
+            "Milk is a colloid and scatters a beam of light (Tyndall effect)."
+        ),
+        ch(
+            "c9_chem_03", SubjectId.CHEMISTRY, "अध्याय 3",
+            "परमाणु एवं अणु", "Atoms and Molecules",
+            "द्रव्यमान संरक्षण व स्थिर अनुपात नियम, डाल्टन सिद्धांत, रासायनिक सूत्र और मोल संकल्पना।",
+            "Laws of chemical combination, Dalton's atomic theory, chemical formulae, and mole concept.",
+            "1 मोल = 6.022 × 10²³ कण (आवोगाद्रो संख्या N₀)\nमोल n = दिया गया द्रव्यमान (m) / मोलर द्रव्यमान (M)",
+            "1 mole = 6.022 × 10²³ particles (Avogadro N₀)\nMoles n = Given mass (m) / Molar mass (M)",
+            "उदाहरण: 36 g जल (H₂O, M=18) में मोलों की संख्या = 36 / 18 = 2 मोल।",
+            "Example: Moles in 36 g H₂O (M = 18 g/mol) = 36 / 18 = 2 moles.",
+            "बोर्ड टिप: संयोजकता की अदला-बदली से यौगिक सूत्र बनता है (जैसे Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃)।",
+            "Board Tip: Cross-over valencies to write formulas like Al₂(SO₄)₃.",
+            "कैल्सियम कार्बोनेट (CaCO₃) का आणविक द्रव्यमान क्या है?", "Molecular mass of CaCO₃ is:",
+            listOf("80 u", "100 u", "120 u", "60 u"), listOf("80 u", "100 u", "120 u", "60 u"), 1,
+            "Ca(40) + C(12) + 3×O(16) = 40 + 12 + 48 = 100 u।",
+            "40 + 12 + 3×16 = 100 u."
+        ),
+        ch(
+            "c9_chem_04", SubjectId.CHEMISTRY, "अध्याय 4",
+            "परमाणु की संरचना", "Structure of the Atom",
+            "इलेक्ट्रॉन, प्रोटॉन, न्यूट्रॉन की खोज; थॉमसन, रदरफोर्ड और बोर के परमाणु मॉडल तथा समस्थानिक।",
+            "Discovery of subatomic particles; Thomson, Rutherford, Bohr models; isotopes & isobars.",
+            "कक्ष में अधिकतम इलेक्ट्रॉन = 2n² (K=2, L=8, M=18)\nपरमाणु संख्या Z = प्रोटॉन\nद्रव्यमान संख्या A = p + n",
+            "Max electrons in shell = 2n² (K=2, L=8, M=18)\nAtomic number Z = protons\nMass number A = p + n",
+            "उदाहरण: सोडियम (Z = 11) का विन्यास 2, 8, 1 है, अतः संयोजकता = 1।",
+            "Example: Sodium (Z = 11) has configuration 2, 8, 1, so valency = 1.",
+            "बोर्ड टिप: समस्थानिकों में Z समान पर A भिन्न होता है (जैसे ¹²C और ¹⁴C)।",
+            "Board Tip: Isotopes share atomic number Z but differ in mass number A.",
+            "न्यूट्रॉन की खोज किस वैज्ञानिक ने की थी?", "Who discovered the neutron?",
+            listOf("जे.जे. थॉमसन", "रदरफोर्ड", "जेम्स चैडविक", "नील्स बोर"),
+            listOf("J.J. Thomson", "Rutherford", "James Chadwick", "Niels Bohr"), 2,
+            "1932 में जेम्स चैडविक ने उदासीन कण न्यूट्रॉन की खोज की।",
+            "James Chadwick discovered the neutral neutron in 1932."
+        )
+    )
+
+    val biologyChapters: List<ChapterContent> = listOf(
+        ch(
+            "c9_bio_01", SubjectId.BIOLOGY, "अध्याय 1",
+            "जीवन की मौलिक इकाई", "The Fundamental Unit of Life",
+            "कोशिका जीवन की संरचनात्मक और क्रियात्मक इकाई है। केंद्रक, माइटोकॉन्ड्रिया, लवक और झिल्ली के कार्य।",
+            "Cell is the structural & functional unit of life; structure of nucleus, mitochondria, plastids.",
+            "• खोज: रॉबर्ट हुक (1665)\n• बिजलीघर: माइटोकॉन्ड्रिया (ATP)\n• आत्मघाती थैली: लाइसोसोम\n• परासरण: अर्धपारगम्य झिल्ली से जल गमन",
+            "• Discovered by Robert Hooke (1665)\n• Powerhouse: Mitochondria (ATP)\n• Suicide bag: Lysosome\n• Osmosis: Water movement across semipermeable membrane",
+            "उदाहरण: पादप कोशिका में सेलुलोज की कोशिका भित्ति तथा क्लोरोप्लास्ट होता है, जंतु कोशिका में नहीं।",
+            "Example: Plant cells contain cellulose cell wall and chloroplasts, absent in animal cells.",
+            "बोर्ड टिप: माइटोकॉन्ड्रिया और क्लोरोप्लास्ट के पास अपना स्वयं का DNA होता है।",
+            "Board Tip: Mitochondria and plastids possess their own DNA and ribosomes.",
+            "कोशिका का 'ऊर्जा घर' (Powerhouse) किसे कहते हैं?", "Which organelle is the powerhouse of the cell?",
+            listOf("राइबोसोम", "गॉल्जीकाय", "माइटोकॉन्ड्रिया", "लाइसोसोम"),
+            listOf("Ribosome", "Golgi body", "Mitochondria", "Lysosome"), 2,
+            "माइटोकॉन्ड्रिया श्वसन द्वारा ATP रूप में ऊर्जा बनाता है।",
+            "Mitochondria synthesize ATP energy via cellular respiration."
+        ),
+        ch(
+            "c9_bio_02", SubjectId.BIOLOGY, "अध्याय 2",
+            "ऊतक", "Tissues",
+            "समान संरचना व कार्य वाली कोशिकाओं के समूह। पादप (विभज्योतक व स्थायी) और जंतु ऊतक।",
+            "Groups of cells performing a common function: plant (meristematic, permanent) & animal tissues.",
+            "• जाइलम: जल संवहन\n• फ्लोएम: भोजन संवहन\n• जंतु ऊतक: उपकला, संयोजी (रक्त, अस्थि), पेशीय, तंत्रिका",
+            "• Xylem: Water transport\n• Phloem: Food translocation\n• Animal tissues: Epithelial, connective (blood, bone), muscular, nervous",
+            "उदाहरण: हृदय में अनैच्छिक और थकान-रहित कार्डियक पेशी ऊतक पाया जाता है।",
+            "Example: Heart wall has involuntary, fatigue-resistant cardiac muscle tissue.",
+            "बोर्ड टिप: न्यूरॉन शरीर की सबसे लंबी कोशिका है।",
+            "Board Tip: Neuron (nerve cell) is the longest cell in the human body.",
+            "पौधों में भोजन का संवहन किस ऊतक द्वारा होता है?", "Which tissue transports food in plants?",
+            listOf("जाइलम", "फ्लोएम", "कॉर्क", "पैरेन्काइमा"),
+            listOf("Xylem", "Phloem", "Cork", "Parenchyma"), 1,
+            "फ्लोएम पत्तियों में बने भोजन को पौधे के सभी भागों तक पहुँचाता है।",
+            "Phloem translocates synthesized food from leaves to all plant parts."
+        ),
+        ch(
+            "c9_bio_03", SubjectId.BIOLOGY, "अध्याय 3",
+            "जीवों में विविधता", "Diversity in Living Organisms",
+            "व्हिटेकर का पाँच जगत वर्गीकरण: मोनेरा, प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया।",
+            "Whittaker's 5-kingdom classification: Monera, Protista, Fungi, Plantae, Animalia.",
+            "• थैलोफाइटा, ब्रायोफाइटा (पादप उभयचर), टेरिडोफाइटा, जिम्नोस्पर्म, एंजियोस्पर्म\n• द्विपद नामकरण: कैरोलस लिनियस",
+            "• Thallophyta, Bryophyta (amphibians of plant kingdom), Pteridophyta, Gymnosperms, Angiosperms\n• Binomial nomenclature: Carl Linnaeus",
+            "उदाहरण: मानव का वैज्ञानिक नाम Homo sapiens है (वंश Homo, जाति sapiens)।",
+            "Example: Scientific name of humans is Homo sapiens (Genus + Species).",
+            "बोर्ड टिप: ब्रायोफाइटा को 'पादप जगत का उभयचर' कहा जाता है।",
+            "Board Tip: Bryophytes are called amphibians of the plant kingdom.",
+            "पाँच जगत वर्गीकरण किसने प्रस्तुत किया था?", "Who proposed the Five Kingdom classification?",
+            listOf("डार्विन", "रॉबर्ट व्हिटेकर", "मेंडल", "अरस्तू"),
+            listOf("Darwin", "Robert Whittaker", "Mendel", "Aristotle"), 1,
+            "1969 में R.H. Whittaker ने पाँच जगत वर्गीकरण दिया।",
+            "R.H. Whittaker proposed the Five Kingdom system in 1969."
+        ),
+        ch(
+            "c9_bio_04", SubjectId.BIOLOGY, "अध्याय 4",
+            "हम बीमार क्यों होते हैं", "Why Do We Fall Ill?",
+            "तीव्र व दीर्घकालिक रोग, संक्रामक कारक (विषाणु, जीवाणु, प्रोटोजोआ) तथा टीकाकरण से रोकथाम।",
+            "Acute vs chronic diseases, infectious agents (viruses, bacteria, protozoa), and immunization.",
+            "• जीवाणु: क्षय रोग (TB), हैजा\n• विषाणु: डेंगू, एड्स, इन्फ्लुएंजा\n• प्रोटोजोआ: मलेरिया (मादा एनोफिलीज़ वाहक)",
+            "• Bacteria: TB, Cholera\n• Virus: Dengue, AIDS, Influenza\n• Protozoa: Malaria (Female Anopheles vector)",
+            "उदाहरण: एंटीबायोटिक जीवाणु की कोशिका भित्ति बनाने के मार्ग को रोकते हैं, इसलिए वायरस पर काम नहीं करते।",
+            "Example: Antibiotics block bacterial cell-wall pathways, hence do not affect viruses.",
+            "बोर्ड टिप: एडवर्ड जेनर ने चेचक के पहले टीके की खोज की थी।",
+            "Board Tip: Edward Jenner pioneered smallpox vaccination.",
+            "मलेरिया रोग का कारक क्या है?", "What causes malaria?",
+            listOf("जीवाणु", "विषाणु", "प्लाज्मोडियम (प्रोटोजोआ)", "कवक"),
+            listOf("Bacteria", "Virus", "Plasmodium (Protozoa)", "Fungus"), 2,
+            "मलेरिया प्लाज्मोडियम नामक प्रोटोजोआ से होता है।",
+            "Malaria is caused by the protozoan Plasmodium."
+        ),
+        ch(
+            "c9_bio_05", SubjectId.BIOLOGY, "अध्याय 5",
+            "प्राकृतिक संपदा", "Natural Resources",
+            "वायु, जल, मृदा संरक्षण, नाइट्रोजन चक्र, कार्बन चक्र तथा ओजोन परत की भूमिका।",
+            "Air, water, soil conservation, Nitrogen & Carbon biogeochemical cycles, and Ozone layer.",
+            "• वायुमंडल में N₂ = 78%, O₂ = 21%, CO₂ = 0.03%\n• ओजोन (O₃) पराबैंगनी (UV) किरणों से रक्षा करती है\n• हरितगृह गैसें: CO₂, CH₄",
+            "• Atmosphere: 78% N₂, 21% O₂, 0.03% CO₂\n• Ozone (O₃) shields Earth from UV radiation\n• Greenhouse gases: CO₂, CH₄",
+            "उदाहरण: राइजोबियम जीवाणु दलहनी पौधों की जड़ों में नाइट्रोजन स्थिरीकरण करते हैं।",
+            "Example: Rhizobium bacteria fix atmospheric nitrogen in legume root nodules.",
+            "बोर्ड टिप: CFCs (क्लोरोफ्लोरोकार्बन) ओजोन परत क्षरण के मुख्य कारण हैं।",
+            "Board Tip: CFCs are primary agents causing ozone layer depletion.",
+            "ओजोन परत हमें किन हानिकारक किरणों से बचाती है?", "Ozone layer protects us from:",
+            listOf("अवरक्त किरणें", "पराबैंगनी (UV) किरणें", "एक्स-रे", "रेडियो तरंगें"),
+            listOf("Infrared rays", "Ultraviolet (UV) rays", "X-rays", "Radio waves"), 1,
+            "समताप मंडल में O₃ सूर्य की हानिकारक UV किरणों को सोख लेती है।",
+            "Stratospheric O₃ absorbs harmful solar UV radiation."
+        ),
+        ch(
+            "c9_bio_06", SubjectId.BIOLOGY, "अध्याय 6",
+            "खाद्य संसाधनों में सुधार", "Improvement in Food Resources",
+            "फसल उत्पादन सुधार, खरीफ व रबी फसलें, खाद-उर्वरक, सिंचाई, पशुपालन, मत्स्य व मधुमक्खी पालन।",
+            "Crop improvement, Kharif & Rabi seasons, manure vs fertilizers, irrigation, dairy, fishery, apiculture.",
+            "• खरीफ (जून–अक्टूबर): धान, मक्का, सोयाबीन\n• रबी (नवंबर–अप्रैल): गेहूँ, चना, सरसों\n• हरित क्रांति (अनाज), श्वेत क्रांति (दुग्ध)",
+            "• Kharif (Jun–Oct): Paddy, Maize, Soybean\n• Rabi (Nov–Apr): Wheat, Gram, Mustard\n• Green Revolution (Grains), White Revolution (Milk)",
+            "उदाहरण: वर्मीकम्पोस्ट केंचुओं द्वारा जैविक कचरे से बनाई गई उत्तम खाद है।",
+            "Example: Vermicompost uses earthworms to turn organic waste into nutrient-rich manure.",
+            "बोर्ड टिप: वृहत् पोषक तत्व (NPK): नाइट्रोजन, फॉस्फोरस, पोटैशियम।",
+            "Board Tip: Major macronutrients supplied by fertilizers are N, P, and K.",
+            "निम्नलिखित में कौन-सी एक रबी फसल है?", "Which of the following is a Rabi crop?",
+            listOf("धान", "मक्का", "गेहूँ", "बाजरा"), listOf("Paddy", "Maize", "Wheat", "Millet"), 2,
+            "गेहूँ शीत ऋतु में उगाई जाने वाली प्रमुख रबी फसल है।",
+            "Wheat is a major winter-season Rabi crop."
+        )
+    )
+}

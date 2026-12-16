@@ -1,0 +1,393 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and board exam configuration.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name (1-80 characters)."
+        },
+        "classNumber": {
+          "type": "integer",
+          "description": "BSEB Class (9 or 10)."
+        },
+        "targetExamYear": {
+          "type": "integer",
+          "description": "Target matriculation board year (2027-2031)."
+        },
+        "hindiFirst": {
+          "type": "boolean",
+          "description": "Preferred menu display language order."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether student finished initial onboarding."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "classNumber",
+        "targetExamYear",
+        "hindiFirst",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompletedChapter": {
+      "title": "CompletedChapter",
+      "description": "Record of a syllabus chapter marked completed by a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "chapterId": {
+          "type": "string",
+          "description": "Curriculum chapter identifier matching document ID."
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "English subject title."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when marked complete."
+        }
+      },
+      "required": [
+        "userId",
+        "chapterId",
+        "subjectName",
+        "completedAt"
+      ]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "Bilingual Digital Library note saved by the student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "chapterId": {
+          "type": "string",
+          "description": "Related chapter ID or custom note reference."
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Bilingual subject name."
+        },
+        "titleHi": {
+          "type": "string",
+          "description": "Note title in Hindi."
+        },
+        "titleEn": {
+          "type": "string",
+          "description": "Note title in English."
+        },
+        "contentHi": {
+          "type": "string",
+          "description": "Note body in Hindi."
+        },
+        "contentEn": {
+          "type": "string",
+          "description": "Note body in English."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "chapterId",
+        "subjectName",
+        "titleHi",
+        "titleEn",
+        "contentHi",
+        "contentEn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomeworkItem": {
+      "title": "HomeworkItem",
+      "description": "Student homework task with completion tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Homework task title."
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Subject display name."
+        },
+        "dueDateLabel": {
+          "type": "string",
+          "description": "Due date label."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion flag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subjectName",
+        "dueDateLabel",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomChapter": {
+      "title": "CustomChapter",
+      "description": "Custom bilingual chapter extracted from uploaded textbook photo.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "classNumber": {
+          "type": "integer",
+          "description": "BSEB Class (9 or 10)."
+        },
+        "subjectIdName": {
+          "type": "string",
+          "description": "SubjectId enum name."
+        },
+        "titleHi": {
+          "type": "string",
+          "description": "Chapter title in Hindi."
+        },
+        "titleEn": {
+          "type": "string",
+          "description": "Chapter title in English."
+        },
+        "summaryHi": {
+          "type": "string",
+          "description": "Chapter summary in Hindi."
+        },
+        "summaryEn": {
+          "type": "string",
+          "description": "Chapter summary in English."
+        },
+        "keyPointsHi": {
+          "type": "string",
+          "description": "Key points in Hindi."
+        },
+        "keyPointsEn": {
+          "type": "string",
+          "description": "Key points in English."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "classNumber",
+        "subjectIdName",
+        "titleHi",
+        "titleEn",
+        "summaryHi",
+        "summaryEn",
+        "keyPointsHi",
+        "keyPointsEn",
+        "createdAt"
+      ]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Immutable record of a completed timed MCQ exam.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "classNumber": {
+          "type": "integer",
+          "description": "BSEB Class (9 or 10)."
+        },
+        "subjectLabel": {
+          "type": "string",
+          "description": "Subject or All Subjects Mock label."
+        },
+        "targetExamYear": {
+          "type": "integer",
+          "description": "Target exam year (2027-2031)."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total MCQ count."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Correctly answered questions count."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Score percentage (0-100)."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Elapsed seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server completion timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "classNumber",
+        "subjectLabel",
+        "targetExamYear",
+        "totalQuestions",
+        "correctCount",
+        "percentage",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public student leaderboard standing without PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching document ID."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Display name shown on leaderboard."
+        },
+        "district": {
+          "type": "string",
+          "description": "District label."
+        },
+        "classNumber": {
+          "type": "integer",
+          "description": "BSEB Class (9 or 10)."
+        },
+        "examYear": {
+          "type": "integer",
+          "description": "Target exam year (2027-2031)."
+        },
+        "totalPoints": {
+          "type": "integer",
+          "description": "Cumulative exam points."
+        },
+        "testsCompleted": {
+          "type": "integer",
+          "description": "Total online exams completed."
+        },
+        "averagePercentage": {
+          "type": "number",
+          "description": "Average score percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "district",
+        "classNumber",
+        "examYear",
+        "totalPoints",
+        "testsCompleted",
+        "averagePercentage",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and exam preferences scoped to the authenticated user."
+    },
+    "/users/{userId}/completedChapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/CompletedChapter" },
+      "description": "Chapters marked complete by the student."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedNote" },
+      "description": "Bilingual Digital Library notes owned by the student."
+    },
+    "/users/{userId}/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkItem" },
+      "description": "Homework items owned by the student."
+    },
+    "/users/{userId}/customChapters/{customChapterId}": {
+      "schema": { "$ref": "#/entities/CustomChapter" },
+      "description": "Custom chapters extracted from textbook photos by the student."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Completed online exam attempts owned by the student."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Shared Bihar Board student leaderboard keyed by user UID."
+    }
+  }
+}

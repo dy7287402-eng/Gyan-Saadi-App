@@ -1,0 +1,6 @@
+{
+  "name": "Gyan Saathi",
+  "description": "DK Gyan Saathi AI Classes - Bilingual (Hindi & English) Bihar Board Class 9 & 10 learning app with AI Teacher, 3D Science & Maths Labs, Online Tests, and Digital Library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

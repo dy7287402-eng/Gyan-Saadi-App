@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Gyan Saathi</string>
+    <string name="brand_full_name">DK Gyan Saathi AI Classes</string>
+    <string name="bseb_badge">Bihar Board (BSEB) • Class 9 &amp; 10</string>
+    <string name="start_learning">Start Learning • पढ़ाई शुरू करें</string>
+    <string name="change_bg_photo">Change Background Photo • फ़ोटो बदलें</string>
+    <string name="ai_firebase_notice">Firebase AI Logic is initializing for Gemini multimodal features.</string>
+    <string name="ai_firebase_notice_hi">AI सुविधाओं के लिए Firebase AI Logic सक्रिय किया जा रहा है।</string>
+    <string name="ai_gemini_active">Live Gemini AI active via Firebase AI Logic (text &amp; photo reasoning).</string>
+    <string name="ai_gemini_active_hi">लाइव Gemini AI (Firebase AI Logic) सक्रिय है — टेक्स्ट और फ़ोटो प्रश्न पूछें।</string>
+    <string name="mic_permission_rationale">Microphone access lets you speak Hindi or English questions to your AI Teacher.</string>
+</resources>
